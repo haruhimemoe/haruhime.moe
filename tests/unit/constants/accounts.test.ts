@@ -44,4 +44,14 @@ describe("accounts", () => {
     expect(HUB_HOSTS).toContain("tourney.haruhime.moe");
     for (const app of ACCOUNT_APPS) expect(ACCOUNT_SECRET_KEYS).toContain(app.secretEnv);
   });
+
+  it("fans account export and delete out to train, whose host sign-in returns to", () => {
+    expect(ACCOUNT_APPS.find((app) => app.id === "train")).toEqual({
+      id: "train",
+      name: "train",
+      baseUrl: "https://train.haruhime.moe",
+      secretEnv: "ACCOUNT_SECRET_TRAIN",
+    });
+    expect(HUB_HOSTS).toContain("train.haruhime.moe");
+  });
 });

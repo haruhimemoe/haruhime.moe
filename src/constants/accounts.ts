@@ -29,6 +29,7 @@ export const HUB_HOSTS: readonly string[] = [
   "bb.haruhime.moe",
   "harumin.haruhime.moe",
   "tourney.haruhime.moe",
+  "train.haruhime.moe",
 ];
 
 /** HUB_HOSTS as https origins, for better-auth's trustedOrigins. */
@@ -77,6 +78,12 @@ export const ACCOUNT_APPS: readonly AccountApp[] = [
     name: "tourney",
     baseUrl: "https://tourney.haruhime.moe",
     secretEnv: "ACCOUNT_SECRET_TOURNEY",
+  },
+  {
+    id: "train",
+    name: "train",
+    baseUrl: "https://train.haruhime.moe",
+    secretEnv: "ACCOUNT_SECRET_TRAIN",
   },
 ];
 
