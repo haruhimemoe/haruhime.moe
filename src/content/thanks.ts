@@ -6,7 +6,7 @@
  *       by hand; the site never calls osu!.
  * @author David @dvhsh (https://dvh.sh)
  * @created Wed Sep 23, 2026
- * @modified Tue Oct 6, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 /** A player's osu! account as of the snapshot: what their card draws. */
@@ -121,24 +121,9 @@ export const THANKS: readonly ThanksEntry[] = [
     ],
   },
   {
-    name: "Enslow, Sohlayce, Zyoulou, Drou, Tienei, SverdWyrd, Rikii",
+    name: "Sohlayce, Zyoulou, Drou, Tienei, SverdWyrd, Rikii",
     line: "and so many others from osu!cafe server! without you guys, who knows where my dev journey would be today in relation to osu!",
     players: [
-      {
-        username: "enslow",
-        role: "my math tutor",
-        osu: {
-          id: 10651409,
-          country: "US",
-          cover:
-            "https://assets.ppy.sh/user-profile-covers/10651409/2c1e29a92bbfef771f032ac5d0b2b03eed7215ae6983ff1d000d9e54fd467db3.jpeg",
-          team: {
-            name: "tsnerd",
-            flag: "https://assets.ppy.sh/teams/flag/23746/fd14c8c2249f59c26255be2acac2c712d33d9887bfe47c7ef1253b25bfb2ca10.png",
-          },
-          supporter: true,
-        },
-      },
       {
         username: "ecalos",
         formerly: "Sohlayce",
@@ -207,6 +192,28 @@ export const THANKS: readonly ThanksEntry[] = [
           country: "NL",
           cover:
             "https://assets.ppy.sh/user-profile-covers/3085123/ced1830ecaf640af51f00ad324295916a2e8ca68ddb0768bb35d7527b2aa5996.jpeg",
+        },
+      },
+    ],
+  },
+  {
+    name: "enslow",
+    url: "https://sv2db.enslow.me/",
+    line: "sv2db, the multiplayer score database train reads, plus so much help along the way, and still my math tutor!",
+    players: [
+      {
+        username: "enslow",
+        role: "my math tutor",
+        osu: {
+          id: 10651409,
+          country: "US",
+          cover:
+            "https://assets.ppy.sh/user-profile-covers/10651409/2c1e29a92bbfef771f032ac5d0b2b03eed7215ae6983ff1d000d9e54fd467db3.jpeg",
+          team: {
+            name: "tsnerd",
+            flag: "https://assets.ppy.sh/teams/flag/23746/fd14c8c2249f59c26255be2acac2c712d33d9887bfe47c7ef1253b25bfb2ca10.png",
+          },
+          supporter: true,
         },
       },
     ],
