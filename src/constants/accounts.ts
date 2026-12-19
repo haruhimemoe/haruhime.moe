@@ -53,6 +53,11 @@ export const CONNECTED_APPS: readonly ConnectedApp[] = [
     url: "https://tourney.haruhime.moe",
     line: "The tournaments you host and the ones you play in.",
   },
+  {
+    name: "train",
+    url: "https://train.haruhime.moe",
+    line: "Your skill notes, saved pools, practice and teams.",
+  },
 ];
 
 /**

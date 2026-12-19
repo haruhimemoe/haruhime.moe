@@ -56,7 +56,7 @@ describe("SiteShell header", () => {
     expect(home.querySelector("img")).toBeNull();
   });
 
-  it("centers the six tools, with packs, pools, bb, harumin and tourney as links", () => {
+  it("centers the seven tools, with packs, pools, bb, harumin, tourney and train as links", () => {
     renderShell();
     const tools = within(screen.getByRole("banner")).getByRole("navigation", { name: "Tools" });
     expect(within(tools).getByRole("link", { name: "packs" })).toHaveAttribute(
@@ -79,8 +79,12 @@ describe("SiteShell header", () => {
       "href",
       "https://tourney.haruhime.moe",
     );
-    expect(within(tools).getAllByRole("link")).toHaveLength(5);
-    expect(within(tools).getAllByRole("listitem")).toHaveLength(6);
+    expect(within(tools).getByRole("link", { name: "train" })).toHaveAttribute(
+      "href",
+      "https://train.haruhime.moe",
+    );
+    expect(within(tools).getAllByRole("link")).toHaveLength(6);
+    expect(within(tools).getAllByRole("listitem")).toHaveLength(7);
     // Plain text, not a disabled control: nothing to focus, so no aria-disabled either.
     const sheets = within(tools).getByText("sheets").closest("li");
     expect(sheets).toHaveTextContent("sheets soon");
@@ -108,7 +112,7 @@ describe("SiteShell footer", () => {
     expect(within(footer).queryByRole("link", { name: "UI" })).toBeNull();
   });
 
-  it("links packs, pools, bb, harumin and tourney and shows sheets as plain text marked soon", () => {
+  it("links packs, pools, bb, harumin, tourney and train and shows sheets as plain text marked soon", () => {
     renderShell();
     const tools = within(screen.getByRole("contentinfo")).getByRole("region", { name: "Tools" });
     expect(within(tools).getByRole("link", { name: "packs" })).toHaveAttribute(
@@ -123,7 +127,11 @@ describe("SiteShell footer", () => {
       "href",
       "https://bb.haruhime.moe",
     );
-    expect(within(tools).getAllByRole("link")).toHaveLength(5);
+    expect(within(tools).getByRole("link", { name: "train" })).toHaveAttribute(
+      "href",
+      "https://train.haruhime.moe",
+    );
+    expect(within(tools).getAllByRole("link")).toHaveLength(6);
     expect(within(tools).getByText("sheets").closest("li")).toHaveTextContent("sheets soon");
   });
 

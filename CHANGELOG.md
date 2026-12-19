@@ -6,8 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Security
+
+- Next.js 16.5.3, past the security advisory.
+
 ### Added
 
+- train (train.haruhime.moe) is live in beta: listed with the tools, on /account and in the legal pages.
 - Sign-in can return to train.haruhime.moe, and account export and delete fan out to it (`ACCOUNT_SECRET_TRAIN`, that app's `ACCOUNT_FANOUT_SECRET`).
 - Every word the site shows comes from `@haruhimemoe/messages` through next-intl, with no language in the URL: the shared `NEXT_LOCALE` cookie, then the browser's languages, and English for anything not translated. The footer's language picker (shown once a second language exists) sets the cookie for every haruhime app and saves the pick to your account. English only for now. Legal pages, changelogs, library READMEs, the /ui demos and search metadata stay English. `bun run check:keys` checks every key against the catalogs.
 - `/account` has a "Time display" card: a time zone and 12h/24h picked here (next-kit's `/preferences`) are read by every haruhime app that shows a date or time.

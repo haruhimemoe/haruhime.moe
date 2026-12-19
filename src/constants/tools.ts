@@ -98,6 +98,19 @@ export const TOOLS: readonly Tool[] = [
     task: { label: "Browse tournaments", path: "/browse" },
   },
   {
+    name: "train",
+    hue: 235,
+    tagline: "what your osu! scores say about your skills",
+    icon: "brand/train-icon.svg",
+    url: "https://train.haruhime.moe",
+    beta: true,
+    about:
+      "Reads your pinned, best and recent osu! scores and rates each skill (aim, speed, stamina, accuracy, reading, precision) with how sure it is. Also sorts ranked, loved and graveyard maps by the skill they ask for, scouts opponents, works out match costs, fits you to a mappool with a practice plan, and helps a team assign slots and draft picks and bans.",
+    llmsTxt: true,
+    summary: "See your osu! skills, find maps to train them, and prepare for tournaments.",
+    task: { label: "Browse maps by skill", path: "/maps" },
+  },
+  {
     name: "sheets",
     hue: 150,
     tagline: "osu! tournament sheets",

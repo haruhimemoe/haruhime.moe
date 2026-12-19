@@ -44,13 +44,13 @@ describe("/", () => {
     expect(screen.getByText("hellosu idk what to put here")).toBeInTheDocument();
   });
 
-  it("shows packs, pools, bb, harumin and tourney live, pools and tourney in beta, and sheets coming soon", () => {
+  it("shows packs, pools, bb, harumin, tourney and train live, pools, tourney and train in beta, and sheets coming soon", () => {
     render(<HomePage />);
     // The section is headed, not a landmark: the footer's "Tools" region owns that name.
     expect(screen.queryByRole("region", { name: "Tools" })).toBeNull();
     const tools = screen.getByRole("heading", { name: "Tools" }).closest("section") as HTMLElement;
     const items = within(tools).getAllByRole("listitem");
-    expect(items).toHaveLength(6);
+    expect(items).toHaveLength(7);
     for (const item of items) expect(item).toHaveClass("flex");
     expect(within(tools).getByRole("link", { name: "packs" })).toHaveAttribute(
       "href",
@@ -64,7 +64,7 @@ describe("/", () => {
       "href",
       "https://bb.haruhime.moe",
     );
-    expect(within(tools).getAllByRole("link")).toHaveLength(10);
+    expect(within(tools).getAllByRole("link")).toHaveLength(12);
     expect(within(tools).getByRole("link", { name: "Make a pack" })).toHaveAttribute(
       "href",
       "https://packs.haruhime.moe/new",
@@ -87,7 +87,13 @@ describe("/", () => {
       "href",
       "https://tourney.haruhime.moe/browse",
     );
-    expect(within(tools).getAllByText("beta")).toHaveLength(2);
+    const train = within(tools).getByRole("link", { name: "train" }).closest("li");
+    expect(train).toHaveTextContent(/^trainbeta/);
+    expect(within(tools).getByRole("link", { name: "Browse maps by skill" })).toHaveAttribute(
+      "href",
+      "https://train.haruhime.moe/maps",
+    );
+    expect(within(tools).getAllByText("beta")).toHaveLength(3);
   });
 
   it("puts the Evergreen Cup banner first, above the intro", () => {
@@ -129,6 +135,7 @@ describe("/", () => {
             { "@id": "https://bb.haruhime.moe/#website" },
             { "@id": "https://harumin.haruhime.moe/#website" },
             { "@id": "https://tourney.haruhime.moe/#website" },
+            { "@id": "https://train.haruhime.moe/#website" },
           ],
         }),
       ]),
